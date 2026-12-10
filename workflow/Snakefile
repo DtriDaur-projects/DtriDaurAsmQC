@@ -1,0 +1,25 @@
+configfile: "config/config.yaml"
+
+include: "rules/quast.smk"
+include: "rules/compleasm.smk"
+include: "rules/merqury.smk"
+include: "rules/ygs.smk"
+include: "rules/seqkit.smk"
+include: "rules/minimap2.smk"
+
+ASSEMBLIES_FOR_COMPLEASM = ["ref","final"]
+ASSEMBLIES_FOR_MERQURY = ["final","primary","primalt"]
+ASSEMBLIES_FOR_YGS = ["final"]
+
+rule all:
+    input:
+        collect(rules.quast_lg.output,species=["daur","dtri"]),
+        collect(rules.compleasm_run.output,species=["daur"],assembly=ASSEMBLIES_FOR_COMPLEASM),
+        collect(rules.compleasm_run.output,species=["dtri"],assembly=ASSEMBLIES_FOR_COMPLEASM),
+        collect(rules.merqury.output,species=["daur"],assembly=ASSEMBLIES_FOR_MERQURY),
+        collect(rules.merqury.output,species=["dtri"],assembly=ASSEMBLIES_FOR_MERQURY),
+        collect(rules.ygs_parse_final_run.output,species=["daur","dtri"],assembly=ASSEMBLIES_FOR_YGS),
+        collect(rules.seqkit_stats_final.output,species=["daur","dtri"]),
+        collect(rules.seqkit_fx2tab_final.output,species=["daur","dtri"]),
+        collect(rules.seqkit_fx2tab_ref.output,species=["daur","dtri"]),
+        collect(rules.minimap2_final_vs_ref.output,species=["daur","dtri"]),

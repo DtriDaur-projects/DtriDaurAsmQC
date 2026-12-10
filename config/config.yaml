@@ -1,0 +1,83 @@
+ASSEMBLIES:
+  daur: 
+    ref: ../../resources/GCA_051940825.1_ASM5194082v1_genomic.fna
+    final: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurAsmSpotCheck/results/final/daur_genome.fa
+    primary: ../DtriDaurPBAsm/results/assembly/hifiasm/daur/asm.hic.p_ctg.fasta
+    primalt: ../DtriDaurPBAsm/results/assembly/hifiasm/daur/asm.hic.pa_ctg.fasta
+    hap1: ../DtriDaurPBAsm/results/assembly/hifiasm/daur/asm.hic.hap1.p_ctg.fasta
+    hap2: ../DtriDaurPBAsm/results/assembly/hifiasm/daur/asm.hic.hap2.p_ctg.fasta
+  dtri: 
+    ref: ../../resources/GCA_014170255.2_RU_Dtri_1.1_genomic.fna
+    final: /projectsp/f_cee53_1/ellison_lab/matt/DtriDaurMain/GenomeAsmPaper/DtriDaurAsmSpotCheck/results/final/dtri_genome.fa
+    primary: ../DtriDaurPBAsm/results/assembly/hifiasm/dtri/asm.hic.p_ctg.fasta
+    primalt: ../DtriDaurPBAsm/results/assembly/hifiasm/dtri/asm.hic.pa_ctg.fasta
+    hap1: ../DtriDaurPBAsm/results/assembly/hifiasm/dtri/asm.hic.hap1.p_ctg.fasta
+    hap2: ../DtriDaurPBAsm/results/assembly/hifiasm/dtri/asm.hic.hap2.p_ctg.fasta
+
+hifi:
+  daur: ../DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/hifi/daur.keepers.filt.fastq.gz
+  dtri: ../DtriDaurPBAsm/results/DtriDaurPBAsm_bundle/hifi/dtri.keepers.filt.fastq.gz
+
+mm2_args: "-x map-hifi --score-N=0" # allows alignment across gaps
+
+READSETS:
+  daur_female_pool:
+      r1: ../../resources/auraria_females_00_gDNA_1.fq.gz
+      r2: ../../resources/auraria_females_00_gDNA_2.fq.gz
+  dtri_female_pool:
+      r1: ../../resources/dtri.y-chrom-drafter-c9c49a6.asm.hic.pa_ctg_1.fq.gz
+      r2: ../../resources/dtri.y-chrom-drafter-c9c49a6.asm.hic.pa_ctg_2.fq.gz
+
+  # daur_male_L7:
+  #   r1: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L7/L7_CKDL260000103-1A_23K7T3LT4_L1_1.fq.gz
+  #   r2: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L7/L7_CKDL260000103-1A_23K7T3LT4_L1_2.fq.gz
+  # daur_male_L8:
+  #   r1: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L8/L8_CKDL260000104-1A_23K7T3LT4_L4_1.fq.gz
+  #   r2: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L8/L8_CKDL260000104-1A_23K7T3LT4_L4_2.fq.gz
+  # daur_male_L9:
+  #   r1: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L9/L9_CKDL260000105-1A_23K7T3LT4_L1_1.fq.gz
+  #   r2: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L9/L9_CKDL260000105-1A_23K7T3LT4_L1_2.fq.gz
+  # daur_female_L10:
+  #   r1: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L10/L10_CKDL260000106-1A_23K7T3LT4_L1_1.fq.gz
+  #   r2: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L10/L10_CKDL260000106-1A_23K7T3LT4_L1_2.fq.gz
+  # daur_female_L11:
+  #   r1: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L11/L11_CKDL260000107-1A_23K7T3LT4_L1_1.fq.gz
+  #   r2: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L11/L11_CKDL260000107-1A_23K7T3LT4_L1_2.fq.gz
+  # daur_female_L12:
+  #   r1: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L12/L12_CKDL260000108-1A_23K7T3LT4_L1_1.fq.gz 
+  #   r2: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L12/L12_CKDL260000108-1A_23K7T3LT4_L1_2.fq.gz
+
+  # dtri_male_L1:
+  #   r1: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L1/L1_CKDL260000097-1A_23K7T3LT4_L1_1.fq.gz
+  #   r2: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L1/L1_CKDL260000097-1A_23K7T3LT4_L1_2.fq.gz
+  # dtri_male_L2:
+  #   r1: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L2/L2_CKDL260000098-1A_23573LLT4_L3_1.fq.gz
+  #   r2: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L2/L2_CKDL260000098-1A_23573LLT4_L3_2.fq.gz
+  # dtri_male_L3:
+  #   r1: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L3/L3_CKDL260000099-1A_23K7T3LT4_L1_1.fq.gz
+  #   r2: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L3/L3_CKDL260000099-1A_23K7T3LT4_L1_2.fq.gz
+  # dtri_female_L4:
+  #   r1: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L4/L4_CKDL260000100-1A_23573LLT4_L3_1.fq.gz
+  #   r2: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L4/L4_CKDL260000100-1A_23573LLT4_L3_2.fq.gz
+  # dtri_female_L5:
+  #   r1: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L5/L5_CKDL260000101-1A_23573LLT4_L3_1.fq.gz
+  #   r2: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L5/L5_CKDL260000101-1A_23573LLT4_L3_2.fq.gz
+  # dtri_female_L6:
+  #   r1: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L6/L6_CKDL260000102-1A_23573LLT4_L3_1.fq.gz
+  #   r2: /projectsp/f_cee53_1/ellison_lab/data/illumina/DNAseq/daur_dtri_single_fly_20260112/usftp23.novogene.com/01.RawData/L6/L6_CKDL260000102-1A_23573LLT4_L3_2.fq.gz
+
+
+# YGS script for finding Y-linked contigs
+YGS_SCRIPT: ../../resources/YGS.pl
+
+# YGS kmer size
+YGS_KMER_SIZE: 15
+
+# cutoffs used after YGS for finding Y-linked contigs
+# expressed as a percent (ie 75 = 75%)
+# original ygs paper used 80%, but more recent Almeida et al. Oligopaint paper used 75%
+YGS_CUTOFF:
+  daur: 75
+  dtri: 75
+
+
